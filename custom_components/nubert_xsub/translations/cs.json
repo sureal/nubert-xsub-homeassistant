@@ -1,0 +1,77 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Nastavit Nubert X-Sub",
+        "description": "Vyberte subwoofer, který chcete přidat. Zobrazují se pouze X-Suby, které Home Assistant aktuálně přijímá přes Bluetooth.",
+        "data": {
+          "address": "Subwoofer"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Nalezen Nubert X-Sub",
+        "description": "Chcete nastavit {name} ({address})?"
+      }
+    },
+    "abort": {
+      "already_configured": "Tento subwoofer je již nastaven.",
+      "already_in_progress": "Nastavení tohoto subwooferu již probíhá.",
+      "no_devices_found": "Nebyl nalezen žádný Nubert X-Sub. Zkontrolujte, zda je subwoofer zapnutý a v dosahu Bluetooth Home Assistantu, a zkuste to znovu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti Nubert X-Sub",
+        "data": {
+          "homekit_lights": "Poskytnout světla pro HomeKit",
+          "idle_disconnect_seconds": "Odpojit po nečinnosti (sekundy)"
+        },
+        "data_description": {
+          "homekit_lights": "Přidá úroveň a frekvenci dolní propusti jako stmívatelná světla, aby je bylo možné ovládat posuvníkem v aplikaci Apple Domácnost (přes HomeKit Bridge).",
+          "idle_disconnect_seconds": "Jak dlouho zůstane připojení Bluetooth otevřené po posledním příkazu."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ble_connection": {
+        "name": "Připojení BLE"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Napájení"
+      }
+    },
+    "number": {
+      "level": {
+        "name": "Úroveň"
+      },
+      "low_pass_frequency": {
+        "name": "Frekvence dolní propusti"
+      }
+    },
+    "light": {
+      "level": {
+        "name": "Úroveň"
+      },
+      "low_pass_frequency": {
+        "name": "Frekvence dolní propusti"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Nelze se připojit k Nubert X-Sub: {error}"
+    },
+    "write_failed": {
+      "message": "Příkaz se nepodařilo odeslat do Nubert X-Sub: {error}"
+    },
+    "invalid_value": {
+      "message": "Neplatná hodnota pro Nubert X-Sub: {error}"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Konfiguracja Nubert X-Sub",
+        "description": "Wybierz subwoofer do dodania. Wyświetlane są tylko urządzenia X-Sub, które Home Assistant aktualnie odbiera przez Bluetooth.",
+        "data": {
+          "address": "Subwoofer"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Znaleziono Nubert X-Sub",
+        "description": "Czy chcesz skonfigurować {name} ({address})?"
+      }
+    },
+    "abort": {
+      "already_configured": "Ten subwoofer jest już skonfigurowany.",
+      "already_in_progress": "Konfiguracja tego subwoofera jest już w toku.",
+      "no_devices_found": "Nie znaleziono żadnego Nubert X-Sub. Upewnij się, że subwoofer jest włączony i w zasięgu Bluetooth Home Assistanta, a następnie spróbuj ponownie."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje Nubert X-Sub",
+        "data": {
+          "homekit_lights": "Udostępnij światła dla HomeKit",
+          "idle_disconnect_seconds": "Rozłącz po bezczynności (sekundy)"
+        },
+        "data_description": {
+          "homekit_lights": "Dodaje poziom i częstotliwość filtra dolnoprzepustowego jako ściemniane światła, aby można było sterować nimi suwakiem w aplikacji Apple Dom (przez HomeKit Bridge).",
+          "idle_disconnect_seconds": "Jak długo połączenie Bluetooth pozostaje otwarte po ostatnim poleceniu."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ble_connection": {
+        "name": "Połączenie BLE"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Zasilanie"
+      }
+    },
+    "number": {
+      "level": {
+        "name": "Poziom"
+      },
+      "low_pass_frequency": {
+        "name": "Częstotliwość filtra dolnoprzepustowego"
+      }
+    },
+    "light": {
+      "level": {
+        "name": "Poziom"
+      },
+      "low_pass_frequency": {
+        "name": "Częstotliwość filtra dolnoprzepustowego"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Nie można połączyć się z Nubert X-Sub: {error}"
+    },
+    "write_failed": {
+      "message": "Nie można wysłać polecenia do Nubert X-Sub: {error}"
+    },
+    "invalid_value": {
+      "message": "Nieprawidłowa wartość dla Nubert X-Sub: {error}"
+    }
+  }
+}

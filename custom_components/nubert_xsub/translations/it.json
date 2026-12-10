@@ -1,0 +1,77 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Configura Nubert X-Sub",
+        "description": "Scegli il subwoofer da aggiungere. Vengono mostrati solo gli X-Sub che Home Assistant riceve attualmente tramite Bluetooth.",
+        "data": {
+          "address": "Subwoofer"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Nubert X-Sub trovato",
+        "description": "Vuoi configurare {name} ({address})?"
+      }
+    },
+    "abort": {
+      "already_configured": "Questo subwoofer è già configurato.",
+      "already_in_progress": "La configurazione di questo subwoofer è già in corso.",
+      "no_devices_found": "Nessun Nubert X-Sub trovato. Verifica che il subwoofer sia acceso e nel raggio Bluetooth di Home Assistant, poi riprova."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni Nubert X-Sub",
+        "data": {
+          "homekit_lights": "Fornisci luci per HomeKit",
+          "idle_disconnect_seconds": "Disconnetti dopo inattività (secondi)"
+        },
+        "data_description": {
+          "homekit_lights": "Aggiunge livello e frequenza passa-basso come luci dimmerabili, in modo da poterli regolare con un cursore in Apple Casa (tramite il bridge HomeKit).",
+          "idle_disconnect_seconds": "Per quanto tempo la connessione Bluetooth resta aperta dopo l'ultimo comando."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ble_connection": {
+        "name": "Connessione BLE"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Alimentazione"
+      }
+    },
+    "number": {
+      "level": {
+        "name": "Livello"
+      },
+      "low_pass_frequency": {
+        "name": "Frequenza passa-basso"
+      }
+    },
+    "light": {
+      "level": {
+        "name": "Livello"
+      },
+      "low_pass_frequency": {
+        "name": "Frequenza passa-basso"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Impossibile connettersi al Nubert X-Sub: {error}"
+    },
+    "write_failed": {
+      "message": "Impossibile inviare il comando al Nubert X-Sub: {error}"
+    },
+    "invalid_value": {
+      "message": "Valore non valido per il Nubert X-Sub: {error}"
+    }
+  }
+}

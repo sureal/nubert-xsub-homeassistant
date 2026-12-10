@@ -1,0 +1,20 @@
+{
+  "domain": "nubert_xsub",
+  "name": "Nubert X-Sub",
+  "bluetooth": [
+    {
+      "connectable": true,
+      "local_name": "nubert X-Sub",
+      "service_uuid": "ac934713-4019-4441-9387-d53ba93ae21a"
+    }
+  ],
+  "codeowners": ["@sureal"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/sureal/nubert-xsub-homeassistant",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/sureal/nubert-xsub-homeassistant/issues",
+  "loggers": ["bleak_retry_connector"],
+  "version": "0.7.0"
+}

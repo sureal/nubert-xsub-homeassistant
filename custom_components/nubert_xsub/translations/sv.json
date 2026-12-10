@@ -1,0 +1,77 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Konfigurera Nubert X-Sub",
+        "description": "Välj den subwoofer som ska läggas till. Endast X-Sub-enheter som Home Assistant för närvarande tar emot via Bluetooth visas.",
+        "data": {
+          "address": "Subwoofer"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Nubert X-Sub hittad",
+        "description": "Vill du konfigurera {name} ({address})?"
+      }
+    },
+    "abort": {
+      "already_configured": "Den här subwoofern är redan konfigurerad.",
+      "already_in_progress": "Konfigurationen av den här subwoofern pågår redan.",
+      "no_devices_found": "Ingen Nubert X-Sub hittades. Kontrollera att subwoofern är påslagen och inom Home Assistants Bluetooth-räckvidd och försök igen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nubert X-Sub-alternativ",
+        "data": {
+          "homekit_lights": "Tillhandahåll lampor för HomeKit",
+          "idle_disconnect_seconds": "Koppla från efter inaktivitet (sekunder)"
+        },
+        "data_description": {
+          "homekit_lights": "Lägger till nivå och lågpassfrekvens som dimbara lampor så att de kan styras med ett reglage i Apple Hem (via HomeKit Bridge).",
+          "idle_disconnect_seconds": "Hur länge Bluetooth-anslutningen förblir öppen efter det senaste kommandot."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ble_connection": {
+        "name": "BLE-anslutning"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Ström"
+      }
+    },
+    "number": {
+      "level": {
+        "name": "Nivå"
+      },
+      "low_pass_frequency": {
+        "name": "Lågpassfrekvens"
+      }
+    },
+    "light": {
+      "level": {
+        "name": "Nivå"
+      },
+      "low_pass_frequency": {
+        "name": "Lågpassfrekvens"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Kunde inte ansluta till Nubert X-Sub: {error}"
+    },
+    "write_failed": {
+      "message": "Kunde inte skicka kommandot till Nubert X-Sub: {error}"
+    },
+    "invalid_value": {
+      "message": "Ogiltigt värde för Nubert X-Sub: {error}"
+    }
+  }
+}

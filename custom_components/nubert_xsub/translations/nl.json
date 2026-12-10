@@ -1,0 +1,77 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Nubert X-Sub instellen",
+        "description": "Kies de subwoofer die je wilt toevoegen. Alleen X-Subs die Home Assistant op dit moment via Bluetooth ontvangt, worden weergegeven.",
+        "data": {
+          "address": "Subwoofer"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Nubert X-Sub gevonden",
+        "description": "Wil je {name} ({address}) instellen?"
+      }
+    },
+    "abort": {
+      "already_configured": "Deze subwoofer is al ingesteld.",
+      "already_in_progress": "Het instellen van deze subwoofer is al bezig.",
+      "no_devices_found": "Geen Nubert X-Sub gevonden. Controleer of de subwoofer aan staat en binnen het Bluetooth-bereik van Home Assistant is, en probeer het opnieuw."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nubert X-Sub-opties",
+        "data": {
+          "homekit_lights": "Lampen voor HomeKit aanbieden",
+          "idle_disconnect_seconds": "Verbreken na inactiviteit (seconden)"
+        },
+        "data_description": {
+          "homekit_lights": "Voegt niveau en laagdoorlaatfrequentie toe als dimbare lampen, zodat je ze met een schuifregelaar in Apple Woning kunt bedienen (via de HomeKit Bridge).",
+          "idle_disconnect_seconds": "Hoe lang de Bluetooth-verbinding open blijft na het laatste commando."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ble_connection": {
+        "name": "BLE-verbinding"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Aan/uit"
+      }
+    },
+    "number": {
+      "level": {
+        "name": "Niveau"
+      },
+      "low_pass_frequency": {
+        "name": "Laagdoorlaatfrequentie"
+      }
+    },
+    "light": {
+      "level": {
+        "name": "Niveau"
+      },
+      "low_pass_frequency": {
+        "name": "Laagdoorlaatfrequentie"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Kan geen verbinding maken met de Nubert X-Sub: {error}"
+    },
+    "write_failed": {
+      "message": "Kan het commando niet naar de Nubert X-Sub sturen: {error}"
+    },
+    "invalid_value": {
+      "message": "Ongeldige waarde voor de Nubert X-Sub: {error}"
+    }
+  }
+}

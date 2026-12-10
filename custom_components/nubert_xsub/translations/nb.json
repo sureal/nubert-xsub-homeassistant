@@ -1,0 +1,77 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Sett opp Nubert X-Sub",
+        "description": "Velg subwooferen som skal legges til. Bare X-Sub-enheter som Home Assistant for øyeblikket mottar via Bluetooth, vises.",
+        "data": {
+          "address": "Subwoofer"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Nubert X-Sub funnet",
+        "description": "Vil du sette opp {name} ({address})?"
+      }
+    },
+    "abort": {
+      "already_configured": "Denne subwooferen er allerede satt opp.",
+      "already_in_progress": "Oppsettet av denne subwooferen pågår allerede.",
+      "no_devices_found": "Fant ingen Nubert X-Sub. Kontroller at subwooferen er slått på og innenfor Home Assistants Bluetooth-rekkevidde, og prøv igjen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nubert X-Sub-alternativer",
+        "data": {
+          "homekit_lights": "Gjør lys tilgjengelige for HomeKit",
+          "idle_disconnect_seconds": "Koble fra etter inaktivitet (sekunder)"
+        },
+        "data_description": {
+          "homekit_lights": "Legger til nivå og lavpassfrekvens som dimbare lys, slik at de kan styres med en glidebryter i Apple Hjem (via HomeKit Bridge).",
+          "idle_disconnect_seconds": "Hvor lenge Bluetooth-tilkoblingen forblir åpen etter den siste kommandoen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ble_connection": {
+        "name": "BLE-tilkobling"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Strøm"
+      }
+    },
+    "number": {
+      "level": {
+        "name": "Nivå"
+      },
+      "low_pass_frequency": {
+        "name": "Lavpassfrekvens"
+      }
+    },
+    "light": {
+      "level": {
+        "name": "Nivå"
+      },
+      "low_pass_frequency": {
+        "name": "Lavpassfrekvens"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Kunne ikke koble til Nubert X-Sub: {error}"
+    },
+    "write_failed": {
+      "message": "Kunne ikke sende kommandoen til Nubert X-Sub: {error}"
+    },
+    "invalid_value": {
+      "message": "Ugyldig verdi for Nubert X-Sub: {error}"
+    }
+  }
+}

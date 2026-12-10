@@ -1,0 +1,8 @@
+# Test dependencies. pytest-homeassistant-custom-component pins a matching
+# Home Assistant version; the rest are needed by HA's bluetooth integration.
+pytest-homeassistant-custom-component
+aiousbwatcher
+pyserial
+bleak-retry-connector
+bluetooth-adapters
+habluetooth
