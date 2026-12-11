@@ -26,6 +26,10 @@ A custom [Home Assistant](https://www.home-assistant.io/) integration that contr
 
 ### Marketplace (formerly HACS)
 
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sureal&repository=nubert-xsub-homeassistant&category=integration)
+
+Select the button above to open this repository in your Home Assistant, then install **Nubert X-Sub** and restart Home Assistant. Or add it by hand:
+
 1. In Home Assistant, go to **Settings → Marketplace**.
 2. Select **Add from link** and enter `https://github.com/sureal/nubert-xsub-homeassistant`.
 3. Install **Nubert X-Sub** and restart Home Assistant.
@@ -38,7 +42,9 @@ Copy `custom_components/nubert_xsub` into the `custom_components` folder of your
 
 When the subwoofer is powered on and in range, Home Assistant discovers it automatically. Go to **Settings → Devices & services**, select **Configure** on the discovered *Nubert X-Sub* and confirm.
 
-To add it manually, select **Add integration → Nubert X-Sub** and pick the subwoofer from the list of X-Subs that Home Assistant currently sees.
+[![Open your Home Assistant instance and start setting up Nubert X-Sub.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nubert_xsub)
+
+To add it manually, use the button above or select **Add integration → Nubert X-Sub** and pick the subwoofer from the list of X-Subs that Home Assistant currently sees.
 
 ## Entities
 
