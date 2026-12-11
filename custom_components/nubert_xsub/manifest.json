@@ -8,6 +8,7 @@
       "service_uuid": "ac934713-4019-4441-9387-d53ba93ae21a"
     }
   ],
+  "categories": ["media_entertainment.speakers_audio"],
   "codeowners": ["@sureal"],
   "config_flow": true,
   "dependencies": ["bluetooth_adapters"],
